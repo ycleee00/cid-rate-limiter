@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: cid-rate-limiter
+
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: ${DB_URL:jdbc:mariadb://localhost:3306/testdb?serverTimezone=Asia/Seoul&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:qwe123}
+    hikari:
+      connection-timeout: 3000
+      idle-timeout: 300000
+      max-lifetime: 1740000
+      maximum-pool-size: 20
+      minimum-idle: 10
+      leak-detection-threshold: 30000
+      auto-commit: false
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+          fetch_size: 100
+          time_zone: Asia/Seoul
+        default_batch_fetch_size: 100
+        order_inserts: true
+        order_updates: true
+        connection:
+          provider_disables_autocommit: true
+
+server:
+  port: ${PORT:8090}
+
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+    accept-count: 100
+    connection-timeout: 5000
+
+logging:
+  level:
+    root: info
